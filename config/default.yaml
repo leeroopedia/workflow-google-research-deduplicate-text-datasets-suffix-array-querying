@@ -1,0 +1,53 @@
+# Default configuration for the Suffix Array Querying pipeline
+#
+# This file contains the default parameters for each step of the workflow.
+# Override these values via command-line arguments or by creating a custom
+# config file.
+
+# Step 1: Dataset loading and serialization
+loader:
+  # Source type: "huggingface" or "tfds"
+  source: "huggingface"
+  # Dataset name (e.g., "wikitext", "c4", "wiki40b")
+  name: "wikitext"
+  # Dataset subset (e.g., "wikitext-103-raw-v1"). Set to null if not needed.
+  subset: "wikitext-103-raw-v1"
+  # Dataset split (e.g., "train", "test", "validation")
+  split: "test"
+  # Output directory for serialized data
+  save_dir: "data"
+  # Optional: path to local data directory
+  data_dir: null
+  # Whether to tokenize text before serializing
+  tokenize: false
+  # Tokenizer choice: "gpt2", "t5", or "tiktoken"
+  tokenizer: "gpt2"
+  # Text feature key in the dataset
+  text_feature_key: "text"
+  # Number of workers for parallel processing (null = auto)
+  num_workers: null
+  # Separator bytes inserted between examples (hex-encoded)
+  pre_separator: "ffff"
+  post_separator: ""
+
+# Step 2: Suffix array construction
+indexing:
+  # Path to the Rust CLI binary (built from rust_cli/)
+  rust_binary: "rust_cli/target/release/dedup_dataset"
+  # Overlap bytes between chunks during parallel construction
+  chunk_overlap: 100000
+  # Number of parallel merge threads (null = auto based on CPU count)
+  merge_threads: null
+  # Temporary directory for intermediate files
+  tmp_dir: "tmp"
+
+# Step 3: Querying
+querying:
+  # Whether to tokenize queries to match tokenized datasets
+  tokenize: false
+  # Tokenizer for query encoding (must match dataset tokenizer)
+  tokenizer: "gpt2"
+  # Whether to print byte locations of matches
+  print_location: false
+  # Use memory-mapped I/O instead of loading suffix array into RAM
+  load_disk: false

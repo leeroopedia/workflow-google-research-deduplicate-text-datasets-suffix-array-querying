@@ -1,0 +1,15 @@
+# Core dependencies
+numpy>=1.21.0
+PyYAML>=6.0
+
+# Dataset loading - HuggingFace (recommended)
+datasets>=2.0.0
+tqdm>=4.60.0
+
+# Dataset loading - TensorFlow Datasets (optional alternative)
+# tensorflow-datasets>=4.0.0
+# tensorflow>=2.6.0
+
+# Tokenization (optional, only needed if --tokenize is used)
+transformers>=4.20.0
+# tiktoken>=0.3.0  # Only needed for tiktoken tokenizer
